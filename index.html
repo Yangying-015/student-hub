@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Hub 學生日常管理中心，整理待辦、課業與專注時間。" />
+  <title>Student Hub｜學生日常管理中心</title>
+  <style>
+    :root{--bg:#f6f7f9;--surface:#fff;--ink:#20242c;--muted:#818895;--line:#e9ebef;--accent:#5969d9;--accent-soft:#eef0ff;--green:#23966b;--orange:#d88a36;--shadow:0 8px 28px rgba(25,35,60,.045)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:30px 28px 48px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:800;font-size:19px}.brand h1{font-size:18px;margin:0;letter-spacing:-.4px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.date-label{font-size:13px;color:var(--muted)}
+    .welcome{margin-bottom:24px}.welcome h2{font-size:27px;margin:0 0 7px;letter-spacing:-.8px}.welcome p{margin:0;color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:20px}.main-col,.side-col{display:grid;gap:20px;align-content:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.card-head h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}.stat .label{font-size:12px;color:var(--muted)}.stat .number{font-size:25px;font-weight:750;margin-top:7px;letter-spacing:-.7px}.stat .hint{font-size:11px;color:var(--muted);margin-top:2px}.progress-track{height:7px;background:#eff0f4;border-radius:20px;overflow:hidden;margin-top:14px}.progress-fill{height:100%;background:var(--accent);width:0%;border-radius:20px;transition:width .25s}.add-row{display:flex;gap:9px;margin-bottom:15px}.add-row input,.add-row select{min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none}.add-row input{flex:1}.add-row input:focus,.add-row select:focus{border-color:#aab2f3}.primary{border:0;border-radius:10px;background:var(--accent);color:#fff;padding:0 16px;font-weight:650}.primary:hover{filter:brightness(.96)}.filters{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;padding:6px 12px;font-size:12px}.filter.active{background:var(--accent-soft);border-color:#dfe2ff;color:var(--accent)}.task-list{display:grid;gap:8px}.task{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:11px}.task input{accent-color:var(--accent);width:16px;height:16px}.task-title{flex:1;font-size:13px}.task.done .task-title{text-decoration:line-through;color:#a0a5ae}.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#f2f3f6;color:#777f8c}.delete{border:0;background:transparent;color:#a5aab3;font-size:17px;padding:2px 5px}.delete:hover{color:#d45d5d}.empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 8px}.timer-card{text-align:center}.timer-ring{width:190px;height:190px;border-radius:50%;margin:8px auto 17px;display:grid;place-items:center;background:conic-gradient(var(--accent) 0deg,#edf0f5 0deg);position:relative}.timer-ring:before{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}.timer-content{position:relative}.timer-time{font-size:39px;font-weight:750;letter-spacing:-1.5px}.timer-mode{font-size:12px;color:var(--muted);margin-top:2px}.timer-actions{display:flex;justify-content:center;gap:8px}.timer-actions button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 16px;font-size:12px}.timer-actions .start{background:var(--accent);color:#fff;border-color:var(--accent)}.timer-presets{display:flex;justify-content:center;gap:7px;margin-top:15px}.preset{border:0;background:var(--accent-soft);color:var(--accent);padding:6px 10px;border-radius:8px;font-size:11px}.deadline-list{display:grid;gap:12px}.deadline{display:flex;gap:11px;align-items:center}.deadline-date{width:43px;height:45px;border-radius:10px;background:#f4f5f8;display:grid;place-items:center;align-content:center;flex-shrink:0}.deadline-date strong{font-size:15px}.deadline-date span{font-size:9px;color:var(--muted)}.deadline-info{min-width:0;flex:1}.deadline-info strong{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.deadline-info span{font-size:11px;color:var(--muted)}.deadline-form{display:grid;gap:8px;margin-top:15px}.deadline-form input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;outline:none;font-size:12px}.deadline-form button{padding:10px}.footer{text-align:center;color:#a3a8b1;font-size:11px;margin-top:28px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.side-col{grid-template-columns:1fr 1fr}.app{padding:22px 16px 36px}}
+    @media(max-width:540px){.side-col{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat .number{font-size:21px}.card{padding:17px}.welcome h2{font-size:23px}.add-row{flex-wrap:wrap}.add-row input{flex-basis:100%}.add-row select{flex:1}.primary{min-height:40px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">S</div><div><h1>Student Hub</h1><p>學生日常管理中心</p></div></div>
+      <div class="date-label" id="todayDate"></div>
+    </header>
+    <section class="welcome"><h2>把今天，安排得剛剛好。</h2><p>整理待辦、追蹤課業進度，也留一點時間專心做自己的事。</p></section>
+    <section class="stats">
+      <div class="stat"><div class="label">今日任務</div><div class="number" id="totalCount">0</div><div class="hint">項待辦事項</div></div>
+      <div class="stat"><div class="label">已完成</div><div class="number" id="doneCount">0</div><div class="hint">繼續保持節奏</div></div>
+      <div class="stat"><div class="label">完成率</div><div class="number" id="rateCount">0%</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+    </section>
+    <div class="layout">
+      <main class="main-col">
+        <section class="card">
+          <div class="card-head"><h3>今日待辦</h3><span class="sub">完成一件，就前進一點</span></div>
+          <form class="add-row" id="taskForm"><input id="taskInput" maxlength="70" placeholder="今天想完成什麼？" required /><select id="taskCategory"><option>課業</option><option>生活</option><option>其他</option></select><button class="primary" type="submit">＋ 新增</button></form>
+          <div class="filters"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="active">未完成</button><button class="filter" data-filter="done">已完成</button></div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+      </main>
+      <aside class="side-col">
+        <section class="card timer-card">
+          <div class="card-head"><h3>專注計時器</h3><span class="sub">Pomodoro</span></div>
+          <div class="timer-ring" id="timerRing"><div class="timer-content"><div class="timer-time" id="timerDisplay">25:00</div><div class="timer-mode" id="timerMode">專注時間</div></div></div>
+          <div class="timer-actions"><button class="start" id="timerStart">開始專注</button><button id="timerReset">重新計時</button></div>
+          <div class="timer-presets"><button class="preset" data-minutes="25">25 分鐘</button><button class="preset" data-minutes="5">5 分鐘休息</button><button class="preset" data-minutes="15">15 分鐘</button></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h3>課業期限</h3><span class="sub">作業提醒</span></div>
+          <div class="deadline-list" id="deadlineList"></div>
+          <form class="deadline-form" id="deadlineForm"><input id="deadlineTitle" maxlength="50" placeholder="作業名稱" required /><input id="deadlineDate" type="date" required /><button class="primary" type="submit">新增期限</button></form>
+        </section>
+      </aside>
+    </div>
+    <div class="footer">Student Hub · 讓每一天更有條理</div>
+  </div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  let tasks = load('studentHubTasks', []);
+  let deadlines = load('studentHubDeadlines', []);
+  let currentFilter = 'all';
+  const save = () => { localStorage.setItem('studentHubTasks', JSON.stringify(tasks)); localStorage.setItem('studentHubDeadlines', JSON.stringify(deadlines)); };
+  const today = new Date();
+  $('todayDate').textContent = new Intl.DateTimeFormat('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(today);
+  function renderTasks(){
+    const list=$('taskList'); const visible=tasks.filter(t=>currentFilter==='all'||(currentFilter==='done'?t.done:!t.done));
+    list.innerHTML='';
+    if(!visible.length){list.innerHTML='<div class="empty">這裡還沒有事項，新增一件今天想完成的事吧！</div>';}
+    visible.forEach(task=>{
+      const row=document.createElement('div'); row.className='task'+(task.done?' done':'');
+      const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.setAttribute('aria-label','完成任務');check.addEventListener('change',()=>{task.done=check.checked;save();renderTasks();});
+      const title=document.createElement('span');title.className='task-title';title.textContent=task.title;
+      const tag=document.createElement('span');tag.className='tag';tag.textContent=task.category;
+      const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','刪除任務');del.addEventListener('click',()=>{tasks=tasks.filter(t=>t.id!==task.id);save();renderTasks();});
+      row.append(check,title,tag,del);list.append(row);
+    });
+    const done=tasks.filter(t=>t.done).length,total=tasks.length,rate=total?Math.round(done/total*100):0;
+    $('totalCount').textContent=total;$('doneCount').textContent=done;$('rateCount').textContent=rate+'%';$('progressFill').style.width=rate+'%';
+  }
+  $('taskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('taskInput').value.trim();if(!title)return;tasks.unshift({id:Date.now(),title,category:$('taskCategory').value,done:false});$('taskInput').value='';save();renderTasks();});
+  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{currentFilter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));renderTasks();}));
+  function renderDeadlines(){const list=$('deadlineList');list.innerHTML='';if(!deadlines.length){list.innerHTML='<div class="empty">目前沒有期限，新增作業來提醒自己吧！</div>';return;}deadlines.sort((a,b)=>a.date.localeCompare(b.date)).forEach(item=>{const d=new Date(item.date+'T00:00:00');const row=document.createElement('div');row.className='deadline';const date=document.createElement('div');date.className='deadline-date';const day=document.createElement('strong');day.textContent=d.getDate();const month=document.createElement('span');month.textContent=(d.getMonth()+1)+' 月';date.append(day,month);const info=document.createElement('div');info.className='deadline-info';const name=document.createElement('strong');name.textContent=item.title;const due=document.createElement('span');due.textContent=new Intl.DateTimeFormat('zh-TW',{year:'numeric',month:'numeric',day:'numeric'}).format(d);info.append(name,due);const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','刪除期限');del.addEventListener('click',()=>{deadlines=deadlines.filter(x=>x.id!==item.id);save();renderDeadlines();});row.append(date,info,del);list.append(row);});}
+  $('deadlineForm').addEventListener('submit',e=>{e.preventDefault();const title=$('deadlineTitle').value.trim(),date=$('deadlineDate').value;if(!title||!date)return;deadlines.push({id:Date.now(),title,date});$('deadlineTitle').value='';$('deadlineDate').value='';save();renderDeadlines();});
+  let duration=25*60,remaining=duration,timer=null;
+  function renderTimer(){const m=Math.floor(remaining/60),s=remaining%60;$('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');const progress=(duration-remaining)/duration;$('timerRing').style.background=`conic-gradient(var(--accent) ${progress*360}deg,#edf0f5 0deg)`;}
+  function stopTimer(){clearInterval(timer);timer=null;$('timerStart').textContent='繼續計時';}
+  $('timerStart').addEventListener('click',()=>{if(timer){stopTimer();return;}$('timerStart').textContent='暫停';timer=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){stopTimer();$('timerMode').textContent='時間到，休息一下吧！';if('Notification' in window && Notification.permission==='granted')new Notification('Student Hub',{body:'計時結束，做得很好！'});}},1000);});
+  $('timerReset').addEventListener('click',()=>{stopTimer();remaining=duration;$('timerMode').textContent=duration===300?'休息時間':'專注時間';renderTimer();$('timerStart').textContent='開始專注';});
+  document.querySelectorAll('[data-minutes]').forEach(btn=>btn.addEventListener('click',()=>{stopTimer();duration=Number(btn.dataset.minutes)*60;remaining=duration;$('timerMode').textContent=duration===300?'休息時間':'專注時間';$('timerStart').textContent='開始專注';renderTimer();}));
+  renderTasks();renderDeadlines();renderTimer();
+</script>
+</body>
+</html>
